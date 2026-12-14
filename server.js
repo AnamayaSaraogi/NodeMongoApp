@@ -39,6 +39,13 @@ app.get("/items", async (req, res) => {
     }
 });
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "Healthy",
+        application: "NodeMongoApp"
+    });
+});
+
 app.post("/items", async (req, res) => {
     try {
         const item = new Item({ name: req.body.name });
